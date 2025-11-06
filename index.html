@@ -5,12 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Mapa de Estacionamento de Bicicletas</title>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
 
+  <style>
     html, body {
       margin: 0;
       padding: 0;
@@ -18,11 +15,6 @@
       background-color: #f0f8ff;
       color: #222;
       height: 100%;
-    }
-
-    body {
-      display: flex;
-      flex-direction: column;
     }
 
     header {
@@ -43,8 +35,7 @@
     }
 
     .map-container {
-      flex: 1;
-      height: 60vh;
+      height: 70vh;
     }
 
     .map-container iframe {
@@ -62,77 +53,153 @@
       font-size: 0.9rem;
     }
 
-    .fab-wrapper {
+    /* ---------- ESTILO DOS BOTÕES (baseado no index 3) ---------- */
+
+    /* Menu flutuante (ações) */
+    .menu-dropdown {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 1001;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      animation: floatInTop 0.8s ease forwards;
+    }
+
+    @keyframes floatInTop {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .menu-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background-color: #f7a01d;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s ease, background-color 0.3s ease;
+    }
+
+    .menu-icon:hover {
+      transform: scale(1.1);
+      background-color: #e6911c;
+    }
+
+    .menu-options {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 6px;
+      align-items: flex-end;
+    }
+
+    .menu-options.show {
+      display: flex;
+      animation: fadeSlideDown 0.4s ease forwards;
+    }
+
+    .menu-option-link {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      padding: 10px;
+      min-width: 130px;
+      border-radius: 10px;
+      background-color: #555;
+      color: #fff;
+      font-size: 0.8rem;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+      transition: background-color 0.3s;
+    }
+
+    .menu-option-link:hover {
+      background-color: #333;
+    }
+
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Botão de idioma (inferior direito) */
+    .lang-dropdown {
       position: fixed;
       bottom: 20px;
       right: 20px;
       z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: floatIn 0.8s ease forwards;
     }
 
-    .fab-main {
-      background-color: #2c6e49;
+    @keyframes floatIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .lang-icon {
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
-      width: 56px;
-      height: 56px;
+      background-color: #2575fc;
+      color: #fff;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: white;
-      font-size: 1.4rem;
-      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      font-weight: bold;
       cursor: pointer;
-      transition: transform 0.3s;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s ease, background-color 0.3s ease;
     }
 
-    .fab-buttons {
+    .lang-icon:hover {
+      transform: scale(1.1);
+      background-color: #1a5bbf;
+    }
+
+    .lang-options {
       display: none;
       flex-direction: column;
-      align-items: flex-end;
-      margin-bottom: 10px;
+      gap: 8px;
+      margin-top: 6px;
     }
 
-    .fab-button {
-      background-color: #2c6e49;
-      color: white;
-      border: none;
-      border-radius: 50px;
-      padding: 0.6rem 1.2rem;
-      font-size: 0.9rem;
-      font-weight: 500;
-      text-decoration: none;
+    .lang-options.show {
       display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      margin: 5px 0;
-      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-      transition: background-color 0.3s ease, transform 0.2s ease;
+      animation: fadeSlide 0.4s ease forwards;
     }
 
-    .fab-button:hover {
-      background-color: #1f4c34;
-      transform: scale(1.05);
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    .fab-button i {
-      font-size: 1rem;
-    }
-
-    .fab-open .fab-buttons {
-      display: flex;
-    }
-
-    @media (min-width: 768px) {
-      .map-container {
-        height: 70vh;
-      }
-
-      .fab-button {
-        font-size: 1rem;
-        padding: 0.75rem 1.5rem;
-      }
+    .lang-label {
+      background-color: rgba(0, 0, 0, 0.5);
+      color: #fff;
+      font-size: 0.8rem;
+      padding: 6px 12px;
+      border-radius: 12px;
+      margin-top: 8px;
+      letter-spacing: 0.5px;
+      user-select: none;
+      text-align: center;
+      white-space: nowrap;
     }
   </style>
 </head>
+
 <body>
   <header>
     <h1 id="main-title">Estacionamento de Bicicletas</h1>
@@ -140,100 +207,91 @@
   </header>
 
   <div class="map-container">
-    <iframe src="https://www.google.com/maps/d/u/0/embed?mid=11TNvZyzk5Ul-FLoxodJHzDJf4XEa9rA&ehbc=2E312F&ll=41.55064804215581%2C-8.409318015023848&z=14" allowfullscreen></iframe>
+    <iframe src="https://www.google.com/maps/d/u/0/embed?mid=11TNvZyzk5Ul-FLoxodJHzDJf4XEa9rA&ehbc=2E312F&ll=41.55,-8.41&z=14" allowfullscreen></iframe>
   </div>
 
-  <div class="fab-wrapper" id="fab">
-    <div class="fab-buttons" id="fab-buttons">
-      <a href="https://www.google.com/maps/d/u/0/viewer?mid=11TNvZyzk5Ul-FLoxodJHzDJf4XEa9rA" target="_blank" class="fab-button">
-        <i class="fas fa-map-location-dot"></i>
-        <span id="map-button-text">Ver no Google Maps</span>
-      </a>
-      <a id="whatsapp-button" href="#" target="_blank" class="fab-button">
-        <i class="fab fa-whatsapp"></i>
-        <span id="whatsapp-text">Partilhar no WhatsApp</span>
-      </a>
-      <button id="copy-button" class="fab-button">
-        <i class="fas fa-link"></i>
-        <span id="copy-text">Copiar Link</span>
-      </button>
-      <a href="https://www.google.com/maps/d/kml?forcekml=1&mid=11TNvZyzk5Ul-FLoxodJHzDJf4XEa9rA" download class="fab-button">
-        <i class="fas fa-download"></i>
-        <span id="download-text">Descarregar Mapa</span>
-      </a>
+  <!-- Botão do Menu (Ações) -->
+  <div class="menu-dropdown">
+    <div id="menu-toggler" class="menu-icon"><i class="fa-solid fa-bars"></i></div>
+    <div class="menu-options" id="menu-options">
+      <a href="https://www.google.com/maps/d/u/0/viewer?mid=11TNvZyzk5Ul-FLoxodJHzDJf4XEa9rA" class="menu-option-link"><span id="map-button-text">Ver no Google Maps</span><i class="fas fa-map-location-dot"></i></a>
+      <button id="copy-button" class="menu-option-link"><span id="copy-text">Copiar Link</span><i class="fas fa-link"></i></button>
+      <a href="https://www.google.com/maps/d/kml?forcekml=1&mid=11TNvZyzk5Ul-FLoxodJHzDJf4XEa9rA" class="menu-option-link"><span id="download-text">Descarregar Mapa</span><i class="fas fa-download"></i></a>
     </div>
-    <div class="fab-main" onclick="toggleFab()">+</div>
   </div>
 
-  <footer>
-    <span id="footer-text">© 2025 Mapa de Estacionamento para Bicicletas em Braga. Promovendo mobilidade sustentável.</span>
-  </footer>
+  <!-- Botão de Idioma -->
+  <div class="lang-dropdown">
+    <div id="current-lang" class="lang-icon">PT</div>
+    <div class="lang-options" id="lang-options"></div>
+    <span class="lang-label" id="caption-lang">Alterar idioma</span>
+  </div>
+
+  <footer><span id="footer-text">© 2025 Mapa de Estacionamento para Bicicletas em Braga. Promovendo mobilidade sustentável.</span></footer>
 
   <script>
-    const lang = navigator.language || navigator.userLanguage;
-
+    const mapLink = "https://www.google.com/maps/d/u/0/viewer?mid=11TNvZyzk5Ul-FLoxodJHzDJf4XEa9rA";
     const translations = {
-      pt: {
-        title: "Estacionamento de Bicicletas",
-        subtitle: "Locais disponíveis em Braga para deixar a sua bicicleta em segurança",
-        mapButton: "Ver no Google Maps",
-        whatsapp: "Partilhar no WhatsApp",
-        copy: "Copiar Link",
-        download: "Descarregar Mapa",
-        copied: "Copiado!",
-        footer: "© 2025 Mapa de Estacionamento para Bicicletas em Braga. Promovendo mobilidade sustentável."
-      },
-      en: {
-        title: "Bicycle Parking",
-        subtitle: "Available locations in Braga to safely park your bike",
-        mapButton: "View on Google Maps",
-        whatsapp: "Share on WhatsApp",
-        copy: "Copy Link",
-        download: "Download Map",
-        copied: "Copied!",
-        footer: "© 2025 Bicycle Parking Map in Braga. Promoting sustainable mobility."
-      },
-      es: {
-        title: "Aparcamiento de Bicicletas",
-        subtitle: "Lugares disponibles en Braga para aparcar tu bicicleta de forma segura",
-        mapButton: "Ver en Google Maps",
-        whatsapp: "Compartir por WhatsApp",
-        copy: "Copiar Enlace",
-        download: "Descargar Mapa",
-        copied: "¡Copiado!",
-        footer: "© 2025 Mapa de Aparcamiento de Bicicletas en Braga. Promoviendo la movilidad sostenible."
-      }
+      pt: { title:"Estacionamento de Bicicletas", subtitle:"Locais disponíveis em Braga para deixar a sua bicicleta em segurança", mapButton:"Ver no Google Maps", copy:"Copiar Link", download:"Descarregar Mapa", copied:"Copiado!", footer:"© 2025 Mapa de Estacionamento para Bicicletas em Braga. Promovendo mobilidade sustentável.", caption_lang:"Alterar idioma" },
+      en: { title:"Bicycle Parking", subtitle:"Available locations in Braga to safely park your bike", mapButton:"View on Google Maps", copy:"Copy Link", download:"Download Map", copied:"Copied!", footer:"© 2025 Bicycle Parking Map in Braga. Promoting sustainable mobility.", caption_lang:"Change language" },
+      es: { title:"Aparcamiento de Bicicletas", subtitle:"Lugares disponibles en Braga para aparcar tu bicicleta de forma segura", mapButton:"Ver en Google Maps", copy:"Copiar Enlace", download:"Descargar Mapa", copied:"¡Copiado!", footer:"© 2025 Mapa de Aparcamiento de Bicicletas en Braga. Promoviendo la movilidad sostenible.", caption_lang:"Cambiar idioma" },
+      fr: { title:"Stationnement de Vélos", subtitle:"Emplacements disponibles à Braga pour garer votre vélo en toute sécurité", mapButton:"Voir sur Google Maps", copy:"Copier le Lien", download:"Télécharger la Carte", copied:"Copié !", footer:"© 2025 Carte de Stationnement de Vélos à Braga. Promouvoir la mobilité durable.", caption_lang:"Changer la langue" }
     };
 
-    const language = lang.startsWith('es') ? 'es' :
-                     lang.startsWith('en') ? 'en' : 'pt';
+    function applyTranslation(lang) {
+      const t = translations[lang];
+      document.getElementById('main-title').textContent = t.title;
+      document.getElementById('subtitle').textContent = t.subtitle;
+      document.getElementById('map-button-text').textContent = t.mapButton;
+      document.getElementById('copy-text').textContent = t.copy;
+      document.getElementById('download-text').textContent = t.download;
+      document.getElementById('footer-text').textContent = t.footer;
+      document.getElementById('caption-lang').textContent = t.caption_lang;
+    }
 
-    const dict = translations[language];
+    let lang = sessionStorage.getItem('userLang') || navigator.language.slice(0,2);
+    if(!['pt','en','es','fr'].includes(lang)) lang='pt';
+    applyTranslation(lang);
 
-    document.getElementById('main-title').textContent = dict.title;
-    document.getElementById('subtitle').textContent = dict.subtitle;
-    document.getElementById('map-button-text').textContent = dict.mapButton;
-    document.getElementById('whatsapp-text').textContent = dict.whatsapp;
-    document.getElementById('copy-text').textContent = dict.copy;
-    document.getElementById('download-text').textContent = dict.download;
-    document.getElementById('footer-text').textContent = dict.footer;
+    // idioma
+    const flagMap = { pt:'PT', en:'EN', es:'ES', fr:'FR' };
+    const currentLang = document.getElementById('current-lang');
+    const langOptions = document.getElementById('lang-options');
 
-    const mapLink = "https://www.google.com/maps/d/u/0/viewer?mid=11TNvZyzk5Ul-FLoxodJHzDJf4XEa9rA";
-    const message = encodeURIComponent(`${dict.title} – ${dict.subtitle}\n${mapLink}`);
-    document.getElementById("whatsapp-button").href = `https://wa.me/?text=${message}`;
+    function renderDropdown(current){
+      langOptions.innerHTML='';
+      for(const l in flagMap){
+        if(l!==current){
+          const div=document.createElement('div');
+          div.className='lang-icon';
+          div.textContent=flagMap[l];
+          div.onclick=()=>{sessionStorage.setItem('userLang',l);applyTranslation(l);currentLang.textContent=flagMap[l];renderDropdown(l);langOptions.classList.remove('show');};
+          langOptions.appendChild(div);
+        }
+      }
+    }
+    renderDropdown(lang);
+    currentLang.textContent=flagMap[lang];
+    currentLang.addEventListener('click',()=>langOptions.classList.toggle('show'));
 
-    document.getElementById("copy-button").addEventListener("click", () => {
-      navigator.clipboard.writeText(mapLink).then(() => {
-        const text = document.getElementById("copy-text");
-        const original = text.textContent;
-        text.textContent = dict.copied;
-        setTimeout(() => text.textContent = original, 2000);
-      });
+    // menu
+    const menuOptions=document.getElementById('menu-options');
+    const menuToggler=document.getElementById('menu-toggler');
+    menuToggler.addEventListener('click',()=>{
+      menuOptions.classList.toggle('show');
+      menuToggler.innerHTML=menuOptions.classList.contains('show')?'<i class="fa-solid fa-xmark"></i>':'<i class="fa-solid fa-bars"></i>';
     });
 
-    function toggleFab() {
-      document.getElementById('fab').classList.toggle('fab-open');
-    }
+    // copiar link
+    document.getElementById("copy-button").addEventListener("click",()=>{
+      navigator.clipboard.writeText(mapLink).then(()=>{
+        const t=translations[lang];
+        const text=document.getElementById("copy-text");
+        const original=text.textContent;
+        text.textContent=t.copied;
+        setTimeout(()=>text.textContent=original,2000);
+      });
+    });
   </script>
 </body>
 </html>
